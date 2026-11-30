@@ -1,0 +1,23 @@
+CRYPTLOTTO CORPORATE KNOWLEDGE CENTER — versión local 0.1
+
+INICIO RÁPIDO
+1. Descomprime el archivo ZIP.
+2. Abre la carpeta cryptlotto_knowledge_center.
+3. Haz doble clic en index.html para abrirlo en Chrome, Edge o Safari.
+
+FUNCIONES INCLUIDAS
+- Navegación por departamentos y categorías desplegables.
+- Páginas de temas con espacios para documentar.
+- Biblioteca documental y buscador.
+- Carga de archivos y metadatos.
+- Estados: Borrador, En revisión y Aprobado.
+- Edición y eliminación de fichas.
+- Exportación de respaldo JSON.
+
+IMPORTANTE
+Esta es una demostración local de un solo navegador. Los datos y archivos se guardan en el almacenamiento local del navegador (localStorage). No hay sincronización entre usuarios, autenticación, permisos, IA para clasificar archivos ni almacenamiento compartido en la nube.
+No guardes aquí información sensible o confidencial en esta fase.
+El respaldo JSON exporta los metadatos; para proteger los archivos cargados, conserva también los originales por separado.
+
+SIGUIENTE FASE
+Migrar a una aplicación con base de datos, almacenamiento seguro, inicio de sesión y permisos por departamento antes de usarla con información real de CryptLotto.

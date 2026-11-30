@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CryptLotto | Corporate Knowledge Center</title>
+<style>
+:root{--bg:#0b1118;--panel:#111b25;--panel2:#16232e;--line:#263744;--text:#e8f0f5;--muted:#91a4b3;--mint:#19d7ad;--mint2:#0d9f82;--amber:#e6b65c;--red:#ed7777}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:260px 1fr}
+.sidebar{background:#0e1720;border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:22px}
+.brand{display:flex;gap:11px;align-items:center;padding:0 8px}.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#20e3b7,#087d70);display:grid;place-items:center;color:#06251f;font-weight:900;font-size:19px}
+.brand strong{letter-spacing:1.5px;font-size:14px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.5px;margin-top:4px}
+.nav-label{font-size:10px;color:#688090;letter-spacing:1.5px;padding:0 10px;margin:8px 0}
+.nav button{width:100%;border:0;background:transparent;color:#aabac5;text-align:left;padding:11px 12px;border-radius:9px;display:flex;gap:11px;align-items:center;margin:3px 0}
+.nav button:hover,.nav button.active{background:#172a34;color:var(--mint)}.nav .ico{width:20px;text-align:center;font-size:16px}
+.sidebar-foot{margin-top:auto;border-top:1px solid var(--line);padding:15px 8px;color:var(--muted);font-size:11px;line-height:1.6}
+main{min-width:0;padding:28px clamp(18px,4vw,54px) 60px;max-width:1500px;width:100%;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:34px}
+.crumb{color:var(--muted);font-size:12px}.crumb b{color:var(--text);font-weight:500}
+.actions{display:flex;gap:9px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 13px;border-radius:9px;font-size:12px}
+.btn:hover{border-color:var(--mint);color:var(--mint)}.btn.primary{background:var(--mint);border-color:var(--mint);color:#06231d;font-weight:700}
+.hero{padding:27px 29px;border:1px solid #25433f;border-radius:17px;background:radial-gradient(ellipse at 90% 10%,#16463e 0,transparent 42%),linear-gradient(120deg,#13252b,#111b25 70%);margin-bottom:25px}
+.eyebrow{color:var(--mint);font-size:10px;letter-spacing:2px;font-weight:700}.hero h1{font-size:clamp(25px,4vw,38px);margin:12px 0 8px;letter-spacing:-1px}.hero p{color:#a8bac4;max-width:680px;line-height:1.7;margin:0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 14px}.section-head h2{font-size:17px;margin:0}.section-head p{color:var(--muted);font-size:12px;margin:5px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}
+.dept{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px;text-align:left;color:var(--text);transition:.18s;min-height:145px}
+.dept:hover{transform:translateY(-2px);border-color:#278c79;background:#14232c}.dept-top{display:flex;justify-content:space-between;align-items:center}.dept-icon{width:37px;height:37px;border-radius:10px;background:#173a36;color:var(--mint);display:grid;place-items:center;font-size:18px}
+.code{font-size:10px;color:var(--mint);letter-spacing:1px}.dept h3{margin:15px 0 6px;font-size:15px}.dept p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:19px}
+.search{width:min(330px,100%);background:#0e1821;border:1px solid var(--line);padding:11px 13px;color:var(--text);border-radius:9px;outline:none}.search:focus,input:focus,textarea:focus,select:focus{border-color:var(--mint)!important;outline:none}
+.dept-intro{display:flex;gap:15px;align-items:flex-start;margin-bottom:22px}.dept-intro .dept-icon{width:48px;height:48px;font-size:22px;flex-shrink:0}.dept-intro h1{margin:0 0 7px;font-size:27px}.dept-intro p{margin:0;color:var(--muted);line-height:1.65;max-width:850px}
+.tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.branch{border:1px solid var(--line);background:var(--panel);border-radius:12px;overflow:hidden}
+.branch-head{width:100%;display:flex;justify-content:space-between;align-items:center;padding:15px;background:transparent;color:var(--text);border:0;text-align:left;font-weight:650}
+.branch-head:hover{color:var(--mint)}.branch-body{padding:0 14px 13px;display:none}.branch.open .branch-body{display:block}
+.doclink{display:flex;align-items:center;gap:9px;padding:9px 8px;border-radius:7px;color:#b7c6cf;font-size:12px;cursor:pointer}.doclink:hover{background:#1b3038;color:var(--mint)}
+.empty{color:var(--muted);font-size:12px;padding:12px 4px;line-height:1.6}
+.doc-page{max-width:900px}.doc-page h1{font-size:28px;margin:10px 0}.doc-page .desc{color:var(--muted);line-height:1.7}.doc-content{white-space:pre-wrap;line-height:1.8;color:#c7d4dc;margin-top:20px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:5px 9px;color:var(--muted);font-size:10px;margin:3px 5px 3px 0}
+.modal-back{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:16px;z-index:10}.modal-back.show{display:grid}.modal{width:min(580px,100%);max-height:90vh;overflow:auto;background:#111d27;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 20px 70px #0009}
+.modal h2{margin:0 0 18px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:11px;color:#9eb0bc}.field input,.field textarea,.field select{background:#0b141d;border:1px solid var(--line);border-radius:8px;padding:11px;color:var(--text);width:100%}.field textarea{min-height:90px;resize:vertical}
+.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
+.notice{border:1px solid #285b50;background:#102c27;color:#9ce9d4;border-radius:10px;padding:12px;font-size:12px;line-height:1.6;margin:18px 0}
+footer{color:#627887;font-size:10px;margin-top:50px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{padding:13px;gap:12px;border-right:0;border-bottom:1px solid var(--line)}.sidebar .nav{display:flex;overflow:auto;gap:5px}.nav-label,.sidebar-foot{display:none}.nav button{white-space:nowrap;width:auto;padding:9px}.brand{padding:0 4px}.topbar{margin-bottom:22px}main{padding-top:18px}.actions .btn:not(.primary){display:none}}
+</style></head>
+<body><div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">C</div><div><strong>CRYPTLOTTO</strong><small>CORPORATE KNOWLEDGE CENTER</small></div></div>
+ <div class="nav-label">NAVEGACIÓN PRINCIPAL</div>
+ <nav class="nav" id="nav">
+  <button class="active" data-view="home"><span class="ico">⌂</span>Inicio</button>
+  <button data-view="library"><span class="ico">▤</span>Biblioteca documental</button>
+ </nav>
+ <div class="nav-label">ÁREAS DE LA EMPRESA</div>
+ <nav class="nav" id="deptNav"></nav>
+ <div class="sidebar-foot">ESPACIO DE TRABAJO LOCAL<br>Los cambios se guardan en este navegador.</div>
+</aside>
+<main>
+ <div class="topbar"><div class="crumb" id="crumb">CRYPTLOTTO / <b>INICIO</b></div><div class="actions"><button class="btn" onclick="exportData()">↥ Exportar respaldo</button><button class="btn primary" onclick="openUpload()">＋ Subir documento</button></div></div>
+ <div id="content"></div>
+ <footer>CRYPTLOTTO · CORPORATE KNOWLEDGE CENTER <span style="float:right">Versión inicial 0.1 · Entorno local</span></footer>
+</main></div>
+<div class="modal-back" id="modal"><div class="modal" id="modalBody"></div></div>
+<script>
+const departments=[
+ {id:'OPS',name:'Operaciones',icon:'⚙',desc:'Gestiona la ejecución de las actividades, los procesos internos y la coordinación operativa de CryptLotto.',branches:[['Gestión operativa',['Procesos operativos','Procedimientos internos','Coordinación y seguimiento']],['Proveedores y compras',['Gestión de proveedores','Compras y adquisiciones']],['Continuidad operativa',['Protocolos de continuidad','Gestión de incidencias']]]},
+ {id:'FIN',name:'Finanzas',icon:'◈',desc:'Centraliza la planeación, el control financiero, la contabilidad y los reportes económicos de la organización.',branches:[['Planeación financiera',['Presupuestos','Proyecciones financieras']],['Contabilidad y tesorería',['Registros contables','Flujo de caja','Cuentas por pagar y cobrar']],['Reportes financieros',['Estados financieros','Informes de gestión']]]},
+ {id:'HR',name:'Talento Humano',icon:'♙',desc:'Organiza la gestión de las personas, los roles, la contratación, el desarrollo y las políticas internas de talento.',branches:[['Organización del personal',['Organigrama','Manual de cargos','Registro de empleados']],['Contratación',['Proceso de selección','Onboarding y offboarding','Contratos']],['Compensación y beneficios',['Política de remuneraciones','Beneficios y reconocimientos']],['Desarrollo y desempeño',['Evaluación de desempeño','Capacitación']],['Políticas internas',['Código de conducta','Políticas de bienestar']]]},
+ {id:'LEG',name:'Legal',icon:'§',desc:'Reúne el marco jurídico, los contratos, las obligaciones y la documentación legal de CryptLotto.',branches:[['Estructura legal',['Documentos societarios','Representación legal']],['Contratos y acuerdos',['Contratos comerciales','Acuerdos con terceros']],['Cumplimiento normativo',['Obligaciones regulatorias','Políticas de cumplimiento']]]},
+ {id:'TEC',name:'Tecnología',icon:'⌘',desc:'Documenta los sistemas, la arquitectura tecnológica, el desarrollo, la infraestructura y la seguridad informática.',branches:[['Arquitectura y sistemas',['Arquitectura tecnológica','Inventario de sistemas']],['Desarrollo de producto',['Documentación técnica','Ciclo de desarrollo']],['Seguridad tecnológica',['Control de accesos','Gestión de incidentes','Copias de seguridad']]]},
+ {id:'RSK',name:'Riesgos y Control Interno',icon:'⛨',desc:'Identifica, evalúa y documenta los riesgos, controles y mecanismos de supervisión de la organización.',branches:[['Gestión de riesgos',['Matriz de riesgos','Evaluación de riesgos']],['Control interno',['Mapa de controles','Procedimientos de control']],['Auditoría y seguimiento',['Plan de auditoría','Hallazgos y acciones']]]},
+ {id:'CS',name:'Soporte y Calidad',icon:'◉',desc:'Organiza la atención, la gestión de solicitudes, los estándares de servicio y la mejora continua.',branches:[['Atención y soporte',['Canales de atención','Gestión de solicitudes']],['Calidad del servicio',['Estándares de calidad','Medición de satisfacción']],['Mejora continua',['Registro de incidencias','Planes de mejora']]]}
+];
+let docs=JSON.parse(localStorage.getItem('cl_docs')||'[]'), currentDept=null, currentDoc=null, currentView='home';
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem('cl_docs',JSON.stringify(docs))}
+function navSetup(){
+ $('deptNav').innerHTML=departments.map(d=>`<button data-dept="${d.id}"><span class="ico">${d.icon}</span>${d.name}</button>`).join('');
+ document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>showView(b.dataset.view));
+ document.querySelectorAll('[data-dept]').forEach(b=>b.onclick=()=>showDept(b.dataset.dept));
+}
+function setCrumb(s){$('crumb').innerHTML='CRYPTLOTTO / <b>'+s+'</b>'}
+function showView(v){currentView=v;currentDept=null;currentDoc=null;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));if(v==='home')home();else library()}
+function home(){
+ setCrumb('INICIO');$('content').innerHTML=`<section class="hero"><div class="eyebrow">CENTRO DE CONOCIMIENTO CORPORATIVO</div><h1>La información de CryptLotto,<br>en un solo lugar.</h1><p>Explora cómo está organizada la empresa, conoce las funciones de cada departamento y accede a sus procesos, políticas, manuales y documentos.</p></section>
+ <div class="section-head"><div><h2>Estructura organizacional</h2><p>Selecciona un departamento para explorar su contenido.</p></div><input class="search" id="globalSearch" placeholder="⌕ Buscar departamento o contenido..."></div>
+ <div class="grid" id="deptGrid">${departments.map(d=>`<button class="dept" onclick="showDept('${d.id}')"><div class="dept-top"><span class="dept-icon">${d.icon}</span><span class="code">${d.id}</span></div><h3>${d.name}</h3><p>${d.desc}</p></button>`).join('')}</div>
+ <div class="notice">Este espacio comienza con una estructura inicial. Las categorías son una propuesta organizativa editable; agrega los documentos oficiales a medida que estén listos.</div>`;
+ $('globalSearch').oninput=e=>{let q=e.target.value.toLowerCase();document.querySelectorAll('.dept').forEach((el,i)=>el.style.display=(departments[i].name+' '+departments[i].desc).toLowerCase().includes(q)?'':'none')}
+}
+function showDept(id){
+ currentView='dept';currentDept=departments.find(d=>d.id===id);currentDoc=null;document.querySelectorAll('[data-dept]').forEach(b=>b.classList.toggle('active',b.dataset.dept===id));setCrumb(currentDept.name.toUpperCase());
+ let d=currentDept;
+ $('content').innerHTML=`<div class="dept-intro"><div class="dept-icon">${d.icon}</div><div><div class="eyebrow">${d.id} · DEPARTAMENTO</div><h1>${d.name}</h1><p>${d.desc}</p></div></div>
+ <div class="section-head"><div><h2>Áreas y procesos</h2><p>Abre cada categoría para consultar sus temas y documentos.</p></div><button class="btn" onclick="openCategory('${id}')">＋ Nueva categoría</button></div>
+ <div class="tree">${d.branches.map((br,i)=>{let related=docs.filter(x=>x.dept===id&&x.category===br[0]);return `<section class="branch" id="branch${i}"><button class="branch-head" onclick="toggleBranch(${i})"><span>${br[0]} <small style="color:var(--muted);font-weight:400">(${br[1].length+related.length})</small></span><span>＋</span></button><div class="branch-body">${br[1].map(t=>`<div class="doclink" onclick="openTopic('${id}','${esc(br[0])}','${esc(t)}')">› ${t}</div>`).join('')}${related.map(x=>`<div class="doclink" onclick="openDoc('${x.id}')">▤ ${esc(x.title)} <span class="tag">${x.status}</span></div>`).join('')}<button class="btn" style="margin:8px 0 0" onclick="openUpload('${id}','${esc(br[0])}')">＋ Añadir documento</button></div></section>`}).join('')}</div>
+ <div class="notice">Los temas que aparecen son espacios de organización. Su contenido debe completarse con la documentación real y aprobada de CryptLotto.</div>`;
+}
+function toggleBranch(i){$('branch'+i).classList.toggle('open')}
+function openTopic(dept,cat,topic){let d=departments.find(x=>x.id===dept);setCrumb(d.name.toUpperCase()+' / '+cat.toUpperCase()+' / '+topic.toUpperCase());$('content').innerHTML=`<div class="doc-page"><button class="btn" onclick="showDept('${dept}')">← Volver a ${d.name}</button><div class="eyebrow" style="margin-top:25px">${d.name} / ${cat}</div><h1>${topic}</h1><p class="desc">Este apartado está preparado para documentar su propósito, alcance, responsables y forma de funcionamiento.</p><div class="panel doc-content">Contenido pendiente de elaboración.
+
+¿Qué es?
+Describe aquí en qué consiste este tema.
+
+Objetivo
+Explica qué busca lograr dentro de CryptLotto.
+
+¿Cómo funciona?
+Documenta el proceso paso a paso.
+
+Responsables
+Indica los cargos o áreas responsables.
+
+Documentos relacionados
+Sube los archivos asociados a esta sección desde el botón “Añadir documento”.</div><button class="btn primary" style="margin-top:16px" onclick="openUpload('${dept}','${esc(cat)}')">＋ Subir documento a esta sección</button></div>`}
+function openDoc(id){let x=docs.find(d=>d.id===id);if(!x)return;currentDoc=x;let d=departments.find(z=>z.id===x.dept);setCrumb(d.name.toUpperCase()+' / '+x.category.toUpperCase()+' / '+x.title.toUpperCase());$('content').innerHTML=`<div class="doc-page"><button class="btn" onclick="showDept('${x.dept}')">← Volver al departamento</button><div class="eyebrow" style="margin-top:25px">${d.name} / ${x.category}</div><h1>${esc(x.title)}</h1><p class="desc">${esc(x.description||'Sin descripción registrada.')}</p><div style="margin:15px 0"><span class="tag">${x.status}</span><span class="tag">Versión ${x.version||'1.0'}</span><span class="tag">${x.filename||'Sin archivo adjunto'}</span></div><div class="panel"><h3>Información del documento</h3><p class="desc">Responsable: ${esc(x.owner||'No asignado')}<br>Fecha de registro: ${x.date}</p><div class="doc-content">${esc(x.notes||'No hay notas adicionales.')}</div>${x.data?`<button class="btn primary" style="margin-top:18px" onclick="downloadDoc('${x.id}')">↓ Descargar archivo original</button>`:''}</div><button class="btn" style="margin-top:15px" onclick="editDoc('${x.id}')">Editar ficha</button> <button class="btn" style="margin-top:15px" onclick="deleteDoc('${x.id}')">Eliminar</button></div>`}
+function library(){setCrumb('BIBLIOTECA DOCUMENTAL');$('content').innerHTML=`<div class="eyebrow">REPOSITORIO CORPORATIVO</div><h1 style="font-size:30px;margin:10px 0">Biblioteca documental</h1><p class="desc">Consulta y administra los documentos registrados en el portal.</p><div class="section-head"><div><h2>Documentos registrados</h2><p>${docs.length} documentos en este navegador</p></div><input class="search" id="docSearch" placeholder="⌕ Buscar documento..."></div><div class="panel" id="docList"></div>`;renderDocs();$('docSearch').oninput=renderDocs}
+function renderDocs(){let q=($('docSearch')?.value||'').toLowerCase(),arr=docs.filter(x=>(x.title+x.description+x.category+x.dept).toLowerCase().includes(q));$('docList').innerHTML=arr.length?arr.map(x=>{let d=departments.find(z=>z.id===x.dept);return `<div class="doclink" onclick="openDoc('${x.id}')"><span>▤</span><span style="flex:1"><b>${esc(x.title)}</b><br><small style="color:var(--muted)">${d.name} / ${esc(x.category)} · ${esc(x.filename||'Sin archivo')}</small></span><span class="tag">${x.status}</span></div>`}).join(''):'<div class="empty">Todavía no hay documentos. Utiliza “Subir documento” para agregar el primero.</div>'}
+function openUpload(dept='',cat=''){let opts=departments.map(d=>`<option value="${d.id}" ${d.id===dept?'selected':''}>${d.name}</option>`).join('');$('modalBody').innerHTML=`<h2>＋ Registrar documento</h2><p class="desc">Sube un archivo y asígnalo a su ubicación dentro de CryptLotto.</p><form id="uploadForm"><div class="field"><label>Nombre del documento</label><input name="title" required placeholder="Ej. Manual de cargos"></div><div class="field"><label>Departamento</label><select name="dept" id="upDept">${opts}</select></div><div class="field"><label>Categoría / rama</label><input name="category" id="upCat" value="${esc(cat)}" required placeholder="Ej. Organización del personal"></div><div class="field"><label>Descripción</label><textarea name="description" placeholder="Breve descripción del documento"></textarea></div><div class="field"><label>Responsable</label><input name="owner" placeholder="Nombre o cargo"></div><div class="field"><label>Estado</label><select name="status"><option>Borrador</option><option>En revisión</option><option>Aprobado</option></select></div><div class="field"><label>Archivo (PDF, Word, Excel u otro)</label><input name="file" type="file"></div><div class="field"><label>Notas adicionales</label><textarea name="notes" placeholder="Observaciones o contexto"></textarea></div><div class="modal-actions"><button type="button" class="btn" onclick="closeModal()">Cancelar</button><button class="btn primary">Guardar documento</button></div></form>`;
+ $('upDept').onchange=()=>{};$('uploadForm').onsubmit=async e=>{e.preventDefault();let f=e.target.file.files[0],data=null;if(f){if(f.size>15*1024*1024){alert('Para esta versión local, el límite por archivo es 15 MB.');return}data=await fileToData(f)}
+ let v=Object.fromEntries(new FormData(e.target).entries());docs.push({id:crypto.randomUUID(),title:v.title,dept:v.dept,category:v.category,description:v.description,owner:v.owner,status:v.status,notes:v.notes,filename:f?.name||'',mime:f?.type||'',data,date:new Date().toLocaleDateString('es-CO'),version:'1.0'});save();closeModal();showDept(v.dept);};
+ $('modal').classList.add('show')}
+function fileToData(f){return new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)})}
+function closeModal(){$('modal').classList.remove('show')}
+function openCategory(dept){$('modalBody').innerHTML=`<h2>Nueva categoría</h2><div class="field"><label>Nombre de la categoría</label><input id="catName" placeholder="Ej. Gestión de proveedores"></div><div class="modal-actions"><button class="btn" onclick="closeModal()">Cancelar</button><button class="btn primary" onclick="addCategory('${dept}')">Crear categoría</button></div>`;$('modal').classList.add('show')}
+function addCategory(id){let name=$('catName').value.trim();if(!name)return;departments.find(d=>d.id===id).branches.push([name,['Descripción general','Procedimientos','Documentos relacionados']]);closeModal();showDept(id)}
+function editDoc(id){let x=docs.find(d=>d.id===id);$('modalBody').innerHTML=`<h2>Editar ficha documental</h2><div class="field"><label>Nombre</label><input id="edTitle" value="${esc(x.title)}"></div><div class="field"><label>Descripción</label><textarea id="edDesc">${esc(x.description)}</textarea></div><div class="field"><label>Responsable</label><input id="edOwner" value="${esc(x.owner)}"></div><div class="field"><label>Estado</label><select id="edStatus">${['Borrador','En revisión','Aprobado'].map(s=>`<option ${x.status===s?'selected':''}>${s}</option>`).join('')}</select></div><div class="field"><label>Versión</label><input id="edVersion" value="${esc(x.version)}"></div><div class="modal-actions"><button class="btn" onclick="closeModal()">Cancelar</button><button class="btn primary" onclick="saveEdit('${id}')">Guardar cambios</button></div>`;$('modal').classList.add('show')}
+function saveEdit(id){let x=docs.find(d=>d.id===id);x.title=$('edTitle').value;x.description=$('edDesc').value;x.owner=$('edOwner').value;x.status=$('edStatus').value;x.version=$('edVersion').value;save();closeModal();openDoc(id)}
+function deleteDoc(id){if(confirm('¿Eliminar este registro y su archivo guardado?')){docs=docs.filter(x=>x.id!==id);save();library()}}
+function downloadDoc(id){let x=docs.find(d=>d.id===id);let a=document.createElement('a');a.href=x.data;a.download=x.filename||x.title;a.click()}
+function exportData(){let blob=new Blob([JSON.stringify({departments,documents:docs,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cryptlotto-respaldo.json';a.click();URL.revokeObjectURL(a.href)}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+navSetup();home();
+</script></body></html>
